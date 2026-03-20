@@ -1,0 +1,73 @@
+﻿ <Window x:Class="AppProvaReteNeurale.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AppProvaReteNeurale" 
+        xmlns:vm="clr-namespace:AppProvaReteNeurale.ViewModels"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="700" Width="1200">
+  
+  <!-- DataContext: collega la Window al suo ViewModel -->
+  <Window.DataContext>
+    <vm:MainViewModel />
+  </Window.DataContext>
+
+  <Grid Background="LightSlateGray">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+      
+      <StackPanel Margin="20">
+
+        <TextBlock Text="{Binding StatoAllenamento}" 
+               Foreground="White" HorizontalAlignment="Center" Margin="5"/>
+
+        <ProgressBar Value="{Binding ProgressValue}" 
+                 Height="20" Width="400" 
+                 Minimum="0" Maximum="100" 
+                 Foreground="LightGreen" Background="#333"/>
+      </StackPanel>
+
+      <Grid>
+        <!-- Numero di Colonne -->
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        
+        <InkCanvas x:Name="MyInkCanvas"
+                   Width="280" Height="280"
+                   Background="Black"
+                   HorizontalAlignment="Center"
+                   Strokes="{Binding MyStrokes}"
+                   Grid.Column="0"
+                   Cursor="Cross"
+                   UseCustomCursor="True">
+          <InkCanvas.DefaultDrawingAttributes>
+            <DrawingAttributes Color="White" Width="10" Height="10"/>
+          </InkCanvas.DefaultDrawingAttributes>
+        </InkCanvas>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0">
+
+          <Button Command="{Binding GestisciClickPulizia}"
+            Content="Pulisci" Width="100" Height="50" Margin="5"/>
+
+          <Button Command="{Binding GestisciClickIndovina}"
+            Content="Indovina" Width="100" Height="50" Margin="5"
+            Background="LightGreen"/>
+
+          <Button Command="{Binding GestisciClickAllena}"
+            Content="Allena" Width="100" Height="50" Margin="5"
+            Background="LightBlue"/>
+
+          <TextBlock Text="{Binding RisultatoPredizione}"
+               HorizontalAlignment="Center" Margin="10"
+               FontWeight="Bold" Foreground="White"/>
+          
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+    
+  </Grid>
+</Window>
